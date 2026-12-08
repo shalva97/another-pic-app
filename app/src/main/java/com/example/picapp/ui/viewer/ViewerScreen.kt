@@ -74,10 +74,10 @@ fun ViewerScreen(
         val window = activity.window
         val insetsController = WindowCompat.getInsetsController(window, window.decorView)
 
-        // Hide system bars
-        insetsController.hide(WindowInsetsCompat.Type.systemBars())
-        insetsController.systemBarsBehavior =
-            WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+//        // Hide system bars
+//        insetsController.hide(WindowInsetsCompat.Type.systemBars())
+//        insetsController.systemBarsBehavior =
+//            WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
 
         // Max brightness
         val originalBrightness = window.attributes.screenBrightness
@@ -92,7 +92,7 @@ fun ViewerScreen(
 
         onDispose {
             // Restore system bars
-            insetsController.show(WindowInsetsCompat.Type.systemBars())
+//            insetsController.show(WindowInsetsCompat.Type.systemBars())
 
             // Restore original brightness
             window.attributes = window.attributes.also {
@@ -118,6 +118,7 @@ fun ViewerScreen(
                     onPrevious = { viewModel.goToPrevious() },
                     onNext = { viewModel.goToNext() }
                 )
+
                 MediaItem.MediaType.VIDEO,
                 MediaItem.MediaType.ANIMATED_GIF -> VideoPlayer(
                     item = item,
@@ -280,8 +281,7 @@ private fun VideoPlayer(item: MediaItem, onPrevious: () -> Unit, onNext: () -> U
                 player.setMediaItem(Media3Item.fromUri(videoUrl))
                 player.prepare()
                 player.playWhenReady = true
-                player.repeatMode = if (item.type == MediaItem.MediaType.ANIMATED_GIF)
-                    ExoPlayer.REPEAT_MODE_ALL else ExoPlayer.REPEAT_MODE_OFF
+                player.repeatMode = ExoPlayer.REPEAT_MODE_ALL
             }
         }
 
@@ -301,8 +301,14 @@ private fun VideoPlayer(item: MediaItem, onPrevious: () -> Unit, onNext: () -> U
                             val x = event.x
                             val w = view.width.toFloat()
                             when {
-                                x < stripPx -> { onPrevious(); true }
-                                x > w - stripPx -> { onNext(); true }
+                                x < stripPx -> {
+                                    onPrevious(); true
+                                }
+
+                                x > w - stripPx -> {
+                                    onNext(); true
+                                }
+
                                 else -> false
                             }
                         } else false
@@ -315,8 +321,14 @@ private fun VideoPlayer(item: MediaItem, onPrevious: () -> Unit, onNext: () -> U
                         val x = event.x
                         val w = view.width.toFloat()
                         when {
-                            x < stripPx -> { onPrevious(); true }
-                            x > w - stripPx -> { onNext(); true }
+                            x < stripPx -> {
+                                onPrevious(); true
+                            }
+
+                            x > w - stripPx -> {
+                                onNext(); true
+                            }
+
                             else -> false
                         }
                     } else false
